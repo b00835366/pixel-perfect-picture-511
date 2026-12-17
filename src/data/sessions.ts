@@ -1,3 +1,5 @@
+import { guestSessions } from "./guestSessions";
+
 // DEMO CONTENT — replace with real guest speaker sessions.
 // Add/remove/edit a session here; pages and games are generated from this list.
 
@@ -15,6 +17,7 @@ export interface Session {
   game: GameType;
   color: SessionColor;
   object: SessionObject;
+  notes?: string;
 }
 
 export const GAME_META: Record<GameType, { name: string; editorial: string; blurb: string }> = {
@@ -25,6 +28,7 @@ export const GAME_META: Record<GameType, { name: string; editorial: string; blur
 };
 
 export const sessions: Session[] = [
+  ...guestSessions,
   {
     id: "session-1",
     number: 1,

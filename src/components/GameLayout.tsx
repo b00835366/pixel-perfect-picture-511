@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { COLOR_BG, GAME_META, type Session } from "@/data/sessions";
 import { OBJECTS } from "./Objects";
+import { SessionNotes } from "./SessionNotes";
 
 export function GameLayout({ session, children }: { session: Session; children: ReactNode }) {
   const meta = GAME_META[session.game];
@@ -16,7 +17,7 @@ export function GameLayout({ session, children }: { session: Session; children: 
           <div className="mt-8 flex items-end gap-6">
             <span className="font-display text-[8rem] leading-[0.8] italic md:text-[12rem]">{session.number}</span>
             <div className="pb-3">
-              <p className="label">Chapter 0{session.number} · {meta.editorial} · Demo content</p>
+              <p className="label">Chapter 0{session.number} · {meta.editorial} · {session.notes ? "Guest session" : "Demo content"}</p>
               <h1 className="font-display mt-2 text-4xl md:text-6xl">{meta.name}</h1>
               <p className="mt-2 text-sm">{session.title}</p>
             </div>
@@ -25,6 +26,7 @@ export function GameLayout({ session, children }: { session: Session; children: 
         <Obj className="animate-float pointer-events-none absolute -right-6 top-24 hidden w-56 md:block" />
       </section>
       <section className="px-5 py-12 md:px-10 md:py-20">{children}</section>
+      {session.notes && <div className="px-5 md:px-10"><SessionNotes session={session} /></div>}
     </div>
   );
 }

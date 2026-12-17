@@ -4,6 +4,7 @@ import { useState } from "react";
 import { OBJECTS } from "@/components/Objects";
 import { ProgressBar } from "@/components/ProgressBar";
 import { RevealLines } from "@/components/Reveal";
+import { SessionNotes } from "@/components/SessionNotes";
 import { COLOR_BG, GAME_META, sessions } from "@/data/sessions";
 import { useProgress } from "@/lib/progress";
 
@@ -53,7 +54,7 @@ function Explore() {
               onClick={() => setActive(x.id)}
               className={`label whitespace-nowrap px-5 py-4 transition-colors ${x.id === active ? "bg-ink text-chalk" : "hover:bg-muted"}`}
             >
-              Session {x.number} {progress[x.id]?.completed && "✓"}
+              {x.notes ? x.description.split(" – ")[1]?.split(" (")[0] ?? x.title : `Session ${x.number}`} {progress[x.id]?.completed && "✓"}
             </button>
           ))}
         </div>
@@ -97,6 +98,7 @@ function Explore() {
             </div>
           </motion.article>
         </AnimatePresence>
+        <SessionNotes key={s.id} session={s} />
       </div>
     </div>
   );

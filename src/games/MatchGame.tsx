@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { useMemo, useState } from "react";
+import { useHydrated } from "@tanstack/react-router";
 import { ProgressBar } from "@/components/ProgressBar";
 import { ResultsScreen } from "@/components/ResultsScreen";
 import type { MatchPair } from "@/data/games";
@@ -9,8 +10,15 @@ const shuffle = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5);
 /** Drag a concept onto a definition (desktop) or tap concept, then tap definition (touch). */
 export function MatchGame({ pairs, onFinish }: { pairs: MatchPair[]; onFinish: (s: number, t: number) => void }) {
   const [round, setRound] = useState(0);
-  const defs = useMemo(() => shuffle(pairs.map((p, i) => ({ ...p, i }))), [pairs, round]);
-  const concepts = useMemo(() => shuffle(pairs.map((p, i) => ({ ...p, i }))), [pairs, round]);
+  const hydrated = useHydrated();
+  const defs = useMemo(() => {
+    const items = pairs.map((p, i) => ({ ...p, i }));
+    return hydrated ? shuffle(items) : items;
+  }, [pairs, round, hydrated]);
+  const concepts = useMemo(() => {
+    const items = pairs.map((p, i) => ({ ...p, i }));
+    return hydrated ? shuffle(items) : items;
+  }, [pairs, round, hydrated]);
   const [matched, setMatched] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [wrong, setWrong] = useState<number | null>(null);

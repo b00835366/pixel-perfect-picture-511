@@ -41,6 +41,7 @@ function Games() {
                     <span>
                       <span className="label block">{GAME_META[s.game].editorial} · Chapter 0{s.number}</span>
                       <span className="font-display block text-3xl md:text-5xl">{GAME_META[s.game].name}</span>
+                      {s.notes && <span className="mt-2 block text-lg">{s.title}</span>}
                       <span className="mt-1 block text-sm text-muted-foreground">{GAME_META[s.game].blurb}</span>
                     </span>
                     <span className="label text-right">
