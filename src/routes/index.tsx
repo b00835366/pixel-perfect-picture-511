@@ -138,7 +138,7 @@ function Index() {
           </div>
           <div className="mt-14 grid gap-6 md:grid-cols-12">
             {sessions.map((s, k) => (
-              <SessionCard key={s.id} session={s} className={SPANS[k % SPANS.length]} done={progress[s.id]?.completed} />
+              <SessionCard key={s.id} session={s} className={SPANS[k % SPANS.length] ?? ""} done={progress[s.id]?.completed ?? false} />
             ))}
           </div>
         </div>

@@ -15,6 +15,7 @@ export function TrueFalseGame({ statements, onFinish }: { statements: TFStatemen
   if (done) return <ResultsScreen score={score} total={statements.length} onReplay={reset} />;
 
   const s = statements[i];
+  if (!s) return <p role="status" className="mx-auto max-w-3xl text-center">No statements are available for this chapter yet.</p>;
   const pick = (v: boolean) => {
     if (picked !== null) return;
     setPicked(v);

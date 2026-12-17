@@ -18,7 +18,7 @@ export function ClockGame({ questions, onFinish }: { questions: QuizQuestion[]; 
   const answeredRef = useRef(0);
 
   useEffect(() => {
-    if (phase !== "play") return;
+    if (phase !== "play" || questions.length === 0) return;
     const start = Date.now();
     const t = setInterval(() => {
       const rem = Math.max(0, DURATION - (Date.now() - start) / 1000);
@@ -37,6 +37,9 @@ export function ClockGame({ questions, onFinish }: { questions: QuizQuestion[]; 
 
   if (phase === "done") return <ResultsScreen score={score} total={Math.max(answered, 1)} onReplay={start} unit="answered correctly before the bell" />;
 
+  const q = order[i % order.length];
+  if (!q) return <p role="status" className="mx-auto max-w-2xl text-center">No questions are available for this chapter yet.</p>;
+
   if (phase === "ready")
     return (
       <div className="mx-auto max-w-2xl text-center">
@@ -46,7 +49,6 @@ export function ClockGame({ questions, onFinish }: { questions: QuizQuestion[]; 
       </div>
     );
 
-  const q = order[i % order.length];
   const answer = (k: number) => {
     const ok = k === q.answer;
     if (ok) { scoreRef.current += 1; setScore(scoreRef.current); }

@@ -15,6 +15,7 @@ export function QuizGame({ questions, onFinish }: { questions: QuizQuestion[]; o
   if (done) return <ResultsScreen score={score} total={questions.length} onReplay={reset} />;
 
   const q = questions[i];
+  if (!q) return <p role="status" className="mx-auto max-w-3xl text-center">No questions are available for this chapter yet.</p>;
   const correct = picked === q.answer;
 
   const pick = (k: number) => {

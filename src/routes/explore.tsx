@@ -26,6 +26,7 @@ function Explore() {
   const { progress } = useProgress();
   const done = sessions.filter((s) => progress[s.id]?.completed).length;
   const s = sessions.find((x) => x.id === active) ?? sessions[0];
+  if (!s) return <p role="status" className="px-5 pb-24 pt-32 text-center">No chapters are available yet.</p>;
   const Obj = OBJECTS[s.object];
   const p = progress[s.id];
 
